@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pandoc --track-changes=all \"Backend_Python_Developer_Technical_Assignment_Edited.docx\" -o assignment.md)",
+      "Bash(python -c ':*)"
+    ]
+  }
+}
