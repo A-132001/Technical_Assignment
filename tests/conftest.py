@@ -43,14 +43,21 @@ def event_loop():
     loop.close()
 
 
+from alembic import command
+from alembic.config import Config
+
 @pytest_asyncio.fixture(scope="session")
 async def engine(db_url: str):
     _engine = create_async_engine(db_url, echo=False)
-    async with _engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
+
+    # run migrations instead of create_all
+    alembic_cfg = Config("alembic.ini")
+    alembic_cfg.set_main_option("sqlalchemy.url", db_url)
+
+    command.upgrade(alembic_cfg, "head")
+
     yield _engine
-    async with _engine.begin() as conn:
-        await conn.run_sync(Base.metadata.drop_all)
+
     await _engine.dispose()
 
 

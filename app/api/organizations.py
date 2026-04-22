@@ -204,9 +204,9 @@ async def list_members(
 @router.get("/organizations/{org_id}/users/search", response_model=list[MemberResponse])
 async def search_members(
     org_id: int,
-    q: str = Query(..., min_length=1),
     _admin: Annotated[Membership, Depends(require_admin)],
     db: Annotated[AsyncSession, Depends(get_db)],
+    q: str = Query(..., min_length=1),
 ) -> list[MemberResponse]:
     """
     Full-text search over members using PostgreSQL tsvector/tsquery.

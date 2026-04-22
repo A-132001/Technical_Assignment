@@ -21,7 +21,7 @@ class Membership(Base):
         ForeignKey("organizations.id"), nullable=False, index=True
     )
     role: Mapped[RoleEnum] = mapped_column(
-        Enum(RoleEnum, name="roleenum"), nullable=False, default=RoleEnum.member
+        Enum(RoleEnum, name="roleenum", create_type=False), nullable=False, default=RoleEnum.member
     )
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False

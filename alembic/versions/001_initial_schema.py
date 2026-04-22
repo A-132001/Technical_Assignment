@@ -78,46 +78,30 @@ def upgrade() -> None:
     # SQLAlchemy's Enum.create(checkfirst=True) does not work reliably in async
     # Alembic; raw SQL is the only safe approach.
     op.execute(sa.text("""
-        DO $$ BEGIN
-            CREATE TYPE roleenum AS ENUM ('admin', 'member');
-        EXCEPTION WHEN duplicate_object THEN NULL;
+        DO $$
+        BEGIN
+            IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname = 'roleenum') THEN
+                CREATE TYPE roleenum AS ENUM ('admin', 'member');
+            END IF;
         END $$;
     """))
 
     # ── memberships ────────────────────────────────────────────────────────
-    op.create_table(
-        "memberships",
-        sa.Column("id", sa.Integer(), primary_key=True),
-        sa.Column(
-            "user_id",
-            sa.Integer(),
-            sa.ForeignKey("users.id"),
-            nullable=False,
-            index=True,
-        ),
-        sa.Column(
-            "org_id",
-            sa.Integer(),
-            sa.ForeignKey("organizations.id"),
-            nullable=False,
-            index=True,
-        ),
-        sa.Column(
-            "role",
-            # create_type=False: the DO block above already created the type
-            sa.Enum("admin", "member", name="roleenum", create_type=False),
-            nullable=False,
-            server_default="member",
-        ),
-        sa.Column(
-            "created_at",
-            sa.DateTime(timezone=True),
-            nullable=False,
-            server_default=sa.text("now()"),
-        ),
-        sa.UniqueConstraint("user_id", "org_id", name="uq_membership_user_org"),
-    )
-    op.create_index("ix_memberships_id", "memberships", ["id"])
+    # Use raw SQL so SQLAlchemy's Enum DDL machinery never fires, regardless
+    # of how target_metadata resolves named types.
+    op.execute(sa.text("""
+        CREATE TABLE memberships (
+            id          SERIAL PRIMARY KEY,
+            user_id     INTEGER NOT NULL REFERENCES users(id),
+            org_id      INTEGER NOT NULL REFERENCES organizations(id),
+            role        roleenum NOT NULL DEFAULT 'member',
+            created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
+            CONSTRAINT uq_membership_user_org UNIQUE (user_id, org_id)
+        )
+    """))
+    op.execute(sa.text("CREATE INDEX ix_memberships_id      ON memberships (id)"))
+    op.execute(sa.text("CREATE INDEX ix_memberships_user_id ON memberships (user_id)"))
+    op.execute(sa.text("CREATE INDEX ix_memberships_org_id  ON memberships (org_id)"))
 
     # ── items ──────────────────────────────────────────────────────────────
     op.create_table(
