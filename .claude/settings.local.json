@@ -2,7 +2,30 @@
   "permissions": {
     "allow": [
       "Bash(pandoc --track-changes=all \"Backend_Python_Developer_Technical_Assignment_Edited.docx\" -o assignment.md)",
-      "Bash(python -c ':*)"
+      "Bash(python -c ':*)",
+      "Bash(pandoc \"C:\\\\work\\\\fastAPI\\\\Backend_Python_Developer_Technical_Assignment_Edited.docx\" -o \"C:\\\\work\\\\fastAPI\\\\assignment.md\")",
+      "mcp__Claude_in_Chrome__tabs_context_mcp",
+      "Bash(curl -s http://localhost:8000/health)",
+      "Bash(curl -s -X POST http://localhost:8000/auth/register -H 'Content-Type: application/json' -d '{\"email\":\"admin@electropi.com\",\"password\":\"Admin1234\",\"full_name\":\"Alice Admin\"}')",
+      "Bash(curl -s -X POST http://localhost:8000/auth/register -H 'Content-Type: application/json' -d '{\"email\":\"admin@electropi.com\",\"password\":\"Admin1234\",\"full_name\":\"Alice Admin\"}' -w '\\\\nHTTP_STATUS:%{http_code}')",
+      "Bash(docker compose:*)",
+      "Bash(curl -s -X POST http://localhost:8000/auth/register -H 'Content-Type: application/json' -d '{\"email\":\"alice@electropi.com\",\"password\":\"Admin1234\",\"full_name\":\"Alice Admin\"}')",
+      "Bash(curl -s -X POST http://localhost:8000/auth/register -H 'Content-Type: application/json' -d '{\"email\":\"bob@electropi.com\",\"password\":\"Member123\",\"full_name\":\"Bob Member\"}')",
+      "Bash(curl -s -X POST http://localhost:8000/auth/login -H 'Content-Type: application/json' -d '{\"email\":\"alice@electropi.com\",\"password\":\"Admin1234\"}')",
+      "Bash(curl -s -X POST http://localhost:8000/organization -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzc2ODYyMzMxfQ.SmPvmRrdgq5DlRGcJlxlN7_6n_qjfir0GRGnjah8ftk' -d '{\"org_name\":\"ElectroPi\"}')",
+      "Bash(curl -s -X POST http://localhost:8000/organization/1/user -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzc2ODYyMzMxfQ.SmPvmRrdgq5DlRGcJlxlN7_6n_qjfir0GRGnjah8ftk' -d '{\"email\":\"bob@electropi.com\",\"role\":\"member\"}')",
+      "Bash(curl -s 'http://localhost:8000/organizations/1/users?limit=20&offset=0' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzc2ODYyMzMxfQ.SmPvmRrdgq5DlRGcJlxlN7_6n_qjfir0GRGnjah8ftk')",
+      "Bash(curl -s 'http://localhost:8000/organizations/1/users/search?q=bob' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzc2ODYyMzMxfQ.SmPvmRrdgq5DlRGcJlxlN7_6n_qjfir0GRGnjah8ftk')",
+      "Bash(curl -s 'http://localhost:8000/organizations/1/users/search?q=alice' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzc2ODYyMzMxfQ.SmPvmRrdgq5DlRGcJlxlN7_6n_qjfir0GRGnjah8ftk')",
+      "Bash(curl -s -X POST http://localhost:8000/auth/login -H 'Content-Type: application/json' -d '{\"email\":\"bob@electropi.com\",\"password\":\"Member123\"}')",
+      "Bash(curl -s -X POST http://localhost:8000/organizations/1/audit-logs/ask -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzc2ODYyMzMxfQ.SmPvmRrdgq5DlRGcJlxlN7_6n_qjfir0GRGnjah8ftk' -d '{\"question\":\"How many items were created today?\",\"stream\":false}')",
+      "Bash(curl -s -X POST http://localhost:8000/organizations/1/audit-logs/ask -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzc2ODYyMzMxfQ.SmPvmRrdgq5DlRGcJlxlN7_6n_qjfir0GRGnjah8ftk' -d '{\"question\":\"Who joined today?\",\"stream\":true}')",
+      "Bash(curl -s http://localhost:8000/organizations/1/users -w \"\\\\nHTTP:%{http_code}\")",
+      "Bash(curl -s -X POST http://localhost:8000/auth/register -H 'Content-Type: application/json' -d '{\"email\":\"alice@electropi.com\",\"password\":\"Admin1234\",\"full_name\":\"Duplicate\"}' -w '\\\\nHTTP:%{http_code}')",
+      "Bash(curl -s -X POST http://localhost:8000/auth/login -H 'Content-Type: application/json' -d '{\"email\":\"alice@electropi.com\",\"password\":\"WrongPass9\"}' -w '\\\\nHTTP:%{http_code}')",
+      "Bash(curl -s -X POST http://localhost:8000/auth/register -H 'Content-Type: application/json' -d '{\"email\":\"weak@test.com\",\"password\":\"abc\",\"full_name\":\"Weak User\"}' -w '\\\\nHTTP:%{http_code}')",
+      "Bash(curl -s http://localhost:8000/organizations/99/users -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzc2ODYyMzMxfQ.SmPvmRrdgq5DlRGcJlxlN7_6n_qjfir0GRGnjah8ftk' -w '\\\\nHTTP:%{http_code}')",
+      "Bash(curl -s -X POST http://localhost:8000/organization/1/user -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzc2ODYyMzMxfQ.SmPvmRrdgq5DlRGcJlxlN7_6n_qjfir0GRGnjah8ftk' -d '{\"email\":\"bob@electropi.com\",\"role\":\"member\"}' -w '\\\\nHTTP:%{http_code}')"
     ]
   }
 }
